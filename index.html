@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding Squads · He4rt Developers (Multi-Step)</title>
+  <meta name="description" content="Formulário de entrada e criação de perfil para os Squads da comunidade He4rt Developers.">
+  
+  <!-- Google Fonts: Sora, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sora: ['Sora', 'system-ui', 'sans-serif'],
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            heart: {
+              purple: '#8D3FFF',
+              purpleHover: '#7427ED',
+              purpleDeep: '#3D00BF',
+              purpleLight: '#EDE9FE',
+              purpleFocus: '#A855F7',
+              darkBg: '#0A0A0A',
+              darkCard: '#121216',
+              darkBorder: '#23232C',
+              darkInput: '#181820',
+              accentGreen: '#0CCA4A',
+              accentYellow: '#FCC433',
+              accentPink: '#DB2777',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Sora', system-ui, sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #8D3FFF44;
+      border-radius: 9999px;
+    }
+
+    /* Smooth step transition without layout jump or white flash */
+    .step-enter {
+      animation: stepFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes stepFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Standardized Focus & Form Style Helpers */
+    .form-input-focus {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    .form-input-focus:focus {
+      outline: none;
+    }
+
+    /* Selection Indicators: Preenchimento do círculo e quadrado sem alterar fundo do card */
+    label:has(input:checked) {
+      border-color: #8D3FFF !important;
+    }
+    html.dark label:has(input:checked) {
+      border-color: #A855F7 !important;
+    }
+    label:has(input:checked) .check-square {
+      background-color: #8D3FFF !important;
+      border-color: #8D3FFF !important;
+    }
+    label:has(input:checked) .check-square svg {
+      display: block !important;
+    }
+    label:has(input:checked) .radio-indicator {
+      background-color: #8D3FFF !important;
+      border-color: #8D3FFF !important;
+    }
+    label:has(input:checked) .radio-indicator svg {
+      display: block !important;
+    }
+
+    /* Validation & Error States */
+    .input-error {
+      border-color: #EF4444 !important;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) !important;
+    }
+    .fieldset-error {
+      border: 1px solid #EF4444 !important;
+      border-radius: 0.875rem;
+      padding: 0.5rem;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15) !important;
+    }
+    .form-error-msg {
+      color: #DC2626;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      margin-top: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      animation: errorFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    html.dark .form-error-msg {
+      color: #F87171;
+    }
+    @keyframes errorFadeIn {
+      from { opacity: 0; transform: translateY(-3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 text-gray-900 dark:bg-heart-darkBg dark:text-gray-100 min-h-screen flex flex-col transition-colors duration-200 antialiased selection:bg-heart-purple selection:text-white">
+  
+  <!-- Header / Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-heart-darkBg/90 border-b border-gray-200 dark:border-heart-darkBorder transition-colors">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand / Logo -->
+      <a href="https://heartdevs.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heart-purple rounded-lg p-1">
+        <div class="w-8 h-8 rounded-lg bg-heart-purple flex items-center justify-center shadow-lg shadow-heart-purple/30 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-sm tracking-wide text-gray-900 dark:text-white flex items-center gap-1.5">
+            HE4RT <span class="text-heart-purple dark:text-purple-400">SQUADS</span>
+          </span>
+          <span class="text-[11px] text-gray-500 dark:text-gray-300 font-medium">Hub de Contribuição</span>
+        </div>
+      </a>
+
+      <!-- Header Tools (A11y, Time estimate, Theme Switcher) -->
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 dark:bg-heart-purple/15 border border-purple-200 dark:border-heart-purple/30 text-heart-purple dark:text-purple-300 text-xs font-medium">
+          <svg class="w-3.5 h-3.5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Tempo estimado: <strong>~4 min</strong></span>
+        </div>
+
+        <!-- Theme Toggle Button -->
+        <button id="themeToggleBtn" type="button" class="p-2 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-white dark:bg-heart-darkCard text-gray-600 dark:text-gray-300 hover:text-heart-purple dark:hover:text-white hover:border-heart-purple transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heart-purple" aria-label="Alternar entre tema claro e escuro">
+          <!-- Sun Icon (Dark Mode active) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (Light Mode active) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col justify-between">
+    
+    <!-- Hero / Onboarding Introduction -->
+    <div class="mb-8 text-center sm:text-left">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-heart-purple/10 text-heart-purple dark:text-purple-300 border border-heart-purple/30 mb-3">
+        <span class="w-2 h-2 rounded-full bg-heart-purple animate-ping"></span>
+        Triagem & Ingresso de Membros
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-heading font-extrabold text-gray-900 dark:text-white tracking-tight">
+        Seja parte dos Squads da <span class="text-transparent bg-clip-text bg-gradient-to-r from-heart-purple to-purple-400">He4rt</span>
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-2xl leading-relaxed">
+        O formulário cria seu perfil inicial no Hub da comunidade. Queremos entender seu momento, suas motivações e como você trabalha em equipe. Responda com sinceridade — não há respostas certas ou erradas!
+      </p>
+    </div>
+
+    <!-- Stepper Navigation Header -->
+    <div class="mb-8" aria-label="Progresso do formulário">
+      <!-- Steps Pills / Tabs -->
+      <div class="grid grid-cols-4 gap-2 mb-4" role="tablist">
+        <!-- Step 1 Tab -->
+        <button type="button" onclick="goToStep(1)" class="step-tab flex flex-col items-start p-2.5 rounded-xl border transition-all text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heart-purple bg-white dark:bg-heart-darkCard" id="stepTab1" role="tab" aria-selected="true" aria-controls="stepSection1">
+          <span class="step-badge text-[11px] font-mono font-bold uppercase tracking-wider text-heart-purple dark:text-purple-300">Passo 01</span>
+          <span class="step-label text-xs font-medium font-heading truncate w-full text-gray-900 dark:text-white">Identidade</span>
+        </button>
+
+        <!-- Step 2 Tab -->
+        <button type="button" onclick="goToStep(2)" class="step-tab flex flex-col items-start p-2.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder transition-all text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heart-purple bg-white dark:bg-heart-darkCard text-gray-500 dark:text-zinc-400" id="stepTab2" role="tab" aria-selected="false" aria-controls="stepSection2">
+          <span class="step-badge text-[11px] font-mono font-semibold uppercase tracking-wider text-gray-500 dark:text-zinc-400">Passo 02</span>
+          <span class="step-label text-xs font-medium font-heading truncate w-full text-gray-600 dark:text-zinc-300">Atuação</span>
+        </button>
+
+        <!-- Step 3 Tab -->
+        <button type="button" onclick="goToStep(3)" class="step-tab flex flex-col items-start p-2.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder transition-all text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heart-purple bg-white dark:bg-heart-darkCard text-gray-500 dark:text-zinc-400" id="stepTab3" role="tab" aria-selected="false" aria-controls="stepSection3">
+          <span class="step-badge text-[11px] font-mono font-semibold uppercase tracking-wider text-gray-500 dark:text-zinc-400">Passo 03</span>
+          <span class="step-label text-xs font-medium font-heading truncate w-full text-gray-600 dark:text-zinc-300">Ritmo</span>
+        </button>
+
+        <!-- Step 4 Tab -->
+        <button type="button" onclick="goToStep(4)" class="step-tab flex flex-col items-start p-2.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder transition-all text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heart-purple bg-white dark:bg-heart-darkCard text-gray-500 dark:text-zinc-400" id="stepTab4" role="tab" aria-selected="false" aria-controls="stepSection4">
+          <span class="step-badge text-[11px] font-mono font-semibold uppercase tracking-wider text-gray-500 dark:text-zinc-400">Passo 04</span>
+          <span class="step-label text-xs font-medium font-heading truncate w-full text-gray-600 dark:text-zinc-300">Vivência</span>
+        </button>
+      </div>
+
+      <!-- Suggested Completion Progress Bar -->
+      <div class="flex items-center justify-between text-xs text-gray-600 dark:text-gray-300 mb-1.5 font-medium">
+        <span>Preenchimento Sugerido</span>
+        <span id="progressPercentageText" class="font-mono text-heart-purple dark:text-purple-400 font-bold">25%</span>
+      </div>
+      <div class="w-full h-2 bg-gray-200 dark:bg-heart-darkBorder rounded-full overflow-hidden" role="progressbar" aria-label="Progresso do formulário" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" id="progressBarContainer">
+        <div id="progressBar" class="h-full bg-gradient-to-r from-heart-purple to-purple-400 rounded-full transition-all duration-300 ease-out" style="width: 25%;"></div>
+      </div>
+    </div>
+
+    <!-- Multi-Step Form Card Container -->
+    <form id="squadsForm" novalidate class="bg-white dark:bg-heart-darkCard border border-gray-200 dark:border-heart-darkBorder rounded-2xl shadow-xl shadow-purple-950/5 dark:shadow-black/50 p-6 sm:p-8 flex-1 flex flex-col justify-between">
+      
+      <!-- ================= STEP 1: IDENTIDADE & COMUNIDADE ================= -->
+      <div id="stepSection1" class="step-section space-y-6 step-enter" role="tabpanel" aria-labelledby="stepTab1">
+        <div>
+          <h2 class="text-lg sm:text-xl font-heading font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-heart-purple/10 text-heart-purple text-xs font-mono font-bold flex items-center justify-center border border-heart-purple/20">1</span>
+            Quem é você na comunidade?
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+            Seus identificadores para nos conectarmos no Discord e GitHub.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Nome / Nick -->
+          <div class="space-y-1.5">
+            <label for="nickname" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+              Nome ou Nickname <span class="text-heart-purple" aria-hidden="true">*</span>
+            </label>
+            <input type="text" id="nickname" name="nickname" required placeholder="Ex: Daniel (DanielHe4rt)" class="form-input-focus w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none">
+          </div>
+
+          <!-- Discord Handle -->
+          <div class="space-y-1.5">
+            <label for="discordHandle" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+              Usuário no Discord <span class="text-heart-purple" aria-hidden="true">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 text-sm font-mono">@</span>
+              <input type="text" id="discordHandle" name="discordHandle" required placeholder="seunick" class="form-input-focus w-full pl-8 pr-4 py-2.5 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- GitHub Username -->
+        <div class="space-y-1.5">
+          <label for="githubUsername" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+            Username no GitHub <span class="text-heart-purple" aria-hidden="true">*</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400 text-sm font-mono">github.com/</span>
+            <input type="text" id="githubUsername" name="githubUsername" required placeholder="seuperfil" class="form-input-focus w-full pl-28 pr-4 py-2.5 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none">
+          </div>
+          <p class="text-[11px] text-gray-500 dark:text-gray-400">É onde acontecerá o desafio prático de triagem via Pull Request.</p>
+        </div>
+
+        <!-- Bio Curta -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="bio" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+              Resumo / Bio rápida (1 ou 2 frases)
+            </label>
+            <span id="bioCharCount" class="text-[11px] font-mono text-gray-400">0 caracteres</span>
+          </div>
+          <textarea id="bio" name="bio" rows="2" placeholder="Ex: Estudante de Ciência da Computação apaixonado por PHP/Laravel e automações de bots..." class="form-input-focus w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none resize-none"></textarea>
+        </div>
+      </div>
+
+      <!-- ================= STEP 2: ÁREAS DE ATUAÇÃO & SENIORIDADE ================= -->
+      <div id="stepSection2" class="step-section space-y-6 hidden" role="tabpanel" aria-labelledby="stepTab2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-heading font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-heart-purple/10 text-heart-purple text-xs font-mono font-bold flex items-center justify-center border border-heart-purple/20">2</span>
+            Onde você quer construir?
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+            Selecione as áreas de desenvolvimento e design que você mais se identifica.
+          </p>
+        </div>
+
+        <!-- Áreas de Atuação (Multi-select Chips com foco e seleção acessíveis) -->
+        <fieldset class="space-y-2">
+          <legend class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+            Áreas de Atuação <span class="text-heart-purple">*</span> <span class="text-gray-400 normal-case font-normal">(pode marcar mais de uma)</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="group" aria-label="Seleção de Áreas">
+            
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="roles" value="backend" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-bold text-gray-900 dark:text-gray-100 peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Backend Development</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">PHP/Laravel, Node.js, Go, Bancos de dados</span>
+              </div>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="roles" value="frontend" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-bold text-gray-900 dark:text-gray-100 peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Frontend Development</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">HTML/Blade, Tailwind, React, Vue, A11y</span>
+              </div>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="roles" value="ui_ux" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-bold text-gray-900 dark:text-gray-100 peer-checked:text-heart-purple dark:peer-checked:text-purple-300">UI/UX & Frontend Design</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">Figma, Design Tokens, Prototipação, UX</span>
+              </div>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="roles" value="devops" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-bold text-gray-900 dark:text-gray-100 peer-checked:text-heart-purple dark:peer-checked:text-purple-300">DevOps & Infra</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">Docker, CI/CD, GitHub Actions, Deploy</span>
+              </div>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all sm:col-span-2">
+              <input type="checkbox" name="roles" value="qa" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-bold text-gray-900 dark:text-gray-100 peer-checked:text-heart-purple dark:peer-checked:text-purple-300">QA & Testes Automatizados</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">Pest, PHPUnit, Cypress, Testes E2E e regressão</span>
+              </div>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Senioridade / Momento Atual com foco e seleção nítidos -->
+        <fieldset class="space-y-2">
+          <legend class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+            Momento / Nível Auto-declarado <span class="text-heart-purple">*</span>
+          </legend>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" role="radiogroup" aria-label="Nível de experiência">
+            
+            <label class="relative flex flex-col items-center justify-center p-2.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple dark:hover:border-heart-purpleFocus has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all text-center">
+              <input type="radio" name="seniority" value="iniciante" class="sr-only peer">
+              <span class="text-xs font-bold text-gray-900 dark:text-white peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Iniciante</span>
+              <span class="text-[10px] text-gray-400 mt-0.5">Primeiros passos</span>
+            </label>
+
+            <label class="relative flex flex-col items-center justify-center p-2.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple dark:hover:border-heart-purpleFocus has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all text-center">
+              <input type="radio" name="seniority" value="junior" class="sr-only peer">
+              <span class="text-xs font-bold text-gray-900 dark:text-white peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Júnior</span>
+              <span class="text-[10px] text-gray-400 mt-0.5">Bases sólidas</span>
+            </label>
+
+            <label class="relative flex flex-col items-center justify-center p-2.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple dark:hover:border-heart-purpleFocus has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all text-center">
+              <input type="radio" name="seniority" value="pleno" class="sr-only peer">
+              <span class="text-xs font-bold text-gray-900 dark:text-white peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Pleno</span>
+              <span class="text-[10px] text-gray-400 mt-0.5">Autonomia</span>
+            </label>
+
+            <label class="relative flex flex-col items-center justify-center p-2.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple dark:hover:border-heart-purpleFocus has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all text-center">
+              <input type="radio" name="seniority" value="senior" class="sr-only peer">
+              <span class="text-xs font-bold text-gray-900 dark:text-white peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Sênior</span>
+              <span class="text-[10px] text-gray-400 mt-0.5">Mentoria/Arq</span>
+            </label>
+
+            <label class="relative flex flex-col items-center justify-center p-2.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple dark:hover:border-heart-purpleFocus has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all text-center col-span-2 sm:col-span-1">
+              <input type="radio" name="seniority" value="transicao" class="sr-only peer">
+              <span class="text-xs font-bold text-gray-900 dark:text-white peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Transição</span>
+              <span class="text-[10px] text-gray-400 mt-0.5">Outra área</span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Projeto Destaque (Opcional) -->
+        <div class="space-y-1.5">
+          <label for="featuredProject" class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+            Link de um projeto ou repositório que você se orgulha <span class="text-gray-400 font-normal lowercase">(opcional)</span>
+          </label>
+          <input type="url" id="featuredProject" name="featuredProject" placeholder="https://github.com/seunick/meu-projeto-legal" class="form-input-focus w-full px-4 py-2.5 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none">
+        </div>
+      </div>
+
+      <!-- ================= STEP 3: RITMO & DISPONIBILIDADE ================= -->
+      <div id="stepSection3" class="step-section space-y-6 hidden" role="tabpanel" aria-labelledby="stepTab3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-heading font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-heart-purple/10 text-heart-purple text-xs font-mono font-bold flex items-center justify-center border border-heart-purple/20">3</span>
+            Qual o seu ritmo real de contribuição?
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+            Transparência é essencial! É muito melhor dedicar 2h consistentes do que prometer 20h e não conseguir aparecer.
+          </p>
+        </div>
+
+        <!-- Carga Horária Semanal (Feedback visual no rádio e borda) -->
+        <fieldset class="space-y-2">
+          <legend class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+            Disponibilidade Semanal Estimada <span class="text-heart-purple">*</span> <span class="text-gray-400 normal-case font-normal">(escolha 1 opção)</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Horas por semana">
+            
+            <label class="availability-card relative flex flex-col p-4 rounded-xl border-2 border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus cursor-pointer transition-all">
+              <input type="radio" name="availabilityHours" value="2_4h" class="sr-only peer">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold font-mono text-heart-purple dark:text-purple-300">2 a 4h / semana</span>
+                <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 dark:border-gray-500 flex items-center justify-center transition-all text-white shrink-0">
+                  <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-gray-900 dark:text-white">Ritmo Leve & Sustentável</span>
+              <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Ideal para quem estuda/trabalha e quer ajudar aos poucos.</span>
+            </label>
+
+            <label class="availability-card relative flex flex-col p-4 rounded-xl border-2 border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus cursor-pointer transition-all">
+              <input type="radio" name="availabilityHours" value="5_8h" class="sr-only peer">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold font-mono text-heart-purple dark:text-purple-300">5 a 8h / semana</span>
+                <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 dark:border-gray-500 flex items-center justify-center transition-all text-white shrink-0">
+                  <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-gray-900 dark:text-white">Ritmo Constante</span>
+              <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Consegue pegar issues de média complexidade regularmente.</span>
+            </label>
+
+            <label class="availability-card relative flex flex-col p-4 rounded-xl border-2 border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus cursor-pointer transition-all">
+              <input type="radio" name="availabilityHours" value="10h_plus" class="sr-only peer">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold font-mono text-heart-purple dark:text-purple-300">10h+ / semana</span>
+                <div class="radio-indicator w-5 h-5 rounded-full border-2 border-gray-300 dark:border-gray-500 flex items-center justify-center transition-all text-white shrink-0">
+                  <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 6l3 3 5-5"/></svg>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-gray-900 dark:text-white">Alta Dedicação</span>
+              <span class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">Disposição intensa para liderar features e entregas.</span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Períodos Preferenciais com foco e seleção acessíveis -->
+        <fieldset class="space-y-2">
+          <legend class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+            Momentos que você costuma estar mais ativo(a) <span class="text-gray-400 font-normal lowercase">(marque os que se aplicam)</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="timeSlots" value="noites" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <span class="text-xs font-medium text-gray-800 dark:text-gray-200 peer-checked:font-bold peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Noites Úteis (19h+)</span>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="timeSlots" value="finais_semana" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <span class="text-xs font-medium text-gray-800 dark:text-gray-200 peer-checked:font-bold peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Finais de Semana</span>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="timeSlots" value="flexivel" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <span class="text-xs font-medium text-gray-800 dark:text-gray-200 peer-checked:font-bold peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Horários Flexíveis</span>
+            </label>
+
+          </div>
+        </fieldset>
+
+        <!-- Interesse em Divulgar a Comunidade (DevRel & Conteúdo) -->
+        <fieldset class="space-y-2">
+          <legend class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+            Interesse em Divulgar a Comunidade <span class="text-gray-400 font-normal lowercase">(marque o que você toparia)</span>
+          </legend>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="communityAdvocacy" value="social_posts" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-medium text-gray-800 dark:text-gray-200 peer-checked:font-bold peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Postar no LinkedIn / X</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">Compartilhar entregas e evolução</span>
+              </div>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="communityAdvocacy" value="articles_docs" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-medium text-gray-800 dark:text-gray-200 peer-checked:font-bold peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Escrever Artigos / Docs</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">Tutoriais técnicos e guias</span>
+              </div>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="communityAdvocacy" value="streams_videos" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-medium text-gray-800 dark:text-gray-200 peer-checked:font-bold peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Lives / Vídeos</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">Pair programming e transmissões</span>
+              </div>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all">
+              <input type="checkbox" name="communityAdvocacy" value="events_talks" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-medium text-gray-800 dark:text-gray-200 peer-checked:font-bold peer-checked:text-heart-purple dark:peer-checked:text-purple-300">Palestras & Workshops</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">Apresentar talks ou oficinas</span>
+              </div>
+            </label>
+
+            <label class="chip-option relative flex items-center p-3.5 rounded-xl border border-gray-200 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput hover:border-heart-purple/60 dark:hover:border-heart-purpleFocus/60 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-heart-purple dark:has-[:focus-visible]:ring-heart-purpleFocus has-[:focus-visible]:border-heart-purple dark:has-[:focus-visible]:border-heart-purpleFocus cursor-pointer transition-all sm:col-span-2 lg:col-span-2">
+              <input type="checkbox" name="communityAdvocacy" value="not_now" class="sr-only peer">
+              <div class="check-square w-4 h-4 rounded-md border border-gray-400 dark:border-gray-500 flex items-center justify-center text-white mr-3 transition-colors shrink-0">
+                <svg class="check-icon w-3 h-3 hidden" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-medium text-gray-800 dark:text-gray-200 peer-checked:font-bold peer-checked:text-heart-purple dark:peer-checked:text-purple-300">No momento não</span>
+                <span class="text-[11px] text-gray-500 dark:text-gray-400">Sem interesse em divulgação pública no momento</span>
+              </div>
+            </label>
+
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- ================= STEP 4: VIVÊNCIA, DÚVIDAS & CULTURA ================= -->
+      <div id="stepSection4" class="step-section space-y-6 hidden" role="tabpanel" aria-labelledby="stepTab4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-heading font-bold text-gray-900 dark:text-white flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-heart-purple/10 text-heart-purple text-xs font-mono font-bold flex items-center justify-center border border-heart-purple/20">4</span>
+            Como você pensa e resolve problemas?
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-1">
+            As respostas abaixo dão o contexto para a curadoria entender seu raciocínio, autonomia e colaboração em equipe.
+          </p>
+        </div>
+
+        <!-- Questão 1: Resolução de Problemas / Investigação -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="problemSolving" class="block text-xs font-semibold text-gray-900 dark:text-gray-200">
+              1. Quando você se depara com um bug ou comportamento inesperado, qual é o seu passo a passo para investigar e encontrar a causa? <span class="text-heart-purple">*</span>
+            </label>
+            <span id="problemSolvingCounter" class="text-[11px] font-mono text-gray-400 shrink-0 ml-2">0 caracteres</span>
+          </div>
+          <textarea id="problemSolving" name="problemSolving" rows="5" required placeholder="Descreva sua linha de raciocínio, desde a identificação do sintoma até a descoberta da causa-raiz..." class="form-input-focus w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none resize-y"></textarea>
+        </div>
+
+        <!-- Questão 2: Destravamento de Dúvidas -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="handlingDoubts" class="block text-xs font-semibold text-gray-900 dark:text-gray-200">
+              2. Se você travar em um problema ou conceito novo, o que você costuma fazer para tentar destravar antes e na hora de pedir ajuda? <span class="text-heart-purple">*</span>
+            </label>
+            <span id="doubtsCounter" class="text-[11px] font-mono text-gray-400 shrink-0 ml-2">0 caracteres</span>
+          </div>
+          <textarea id="handlingDoubts" name="handlingDoubts" rows="5" required placeholder="Descreva sua estratégia para sair do bloqueio e como você formula sua dúvida ao buscar apoio..." class="form-input-focus w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none resize-y"></textarea>
+        </div>
+
+        <!-- Questão 3: Iniciativa & Proatividade -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="proactivityInitiative" class="block text-xs font-semibold text-gray-900 dark:text-gray-200">
+              3. Se você notar uma oportunidade de melhoria técnica ou algo quebrado no projeto que não foi previsto em nenhuma issue, como você costuma agir? <span class="text-heart-purple">*</span>
+            </label>
+            <span id="initiativeCounter" class="text-[11px] font-mono text-gray-400 shrink-0 ml-2">0 caracteres</span>
+          </div>
+          <textarea id="proactivityInitiative" name="proactivityInitiative" rows="5" required placeholder="Explique seu processo de tomada de decisão e alinhamento com o time diante do que encontrou..." class="form-input-focus w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none resize-y"></textarea>
+        </div>
+
+        <!-- Questão 4: Colaboração & Code Review -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="collaborationReviews" class="block text-xs font-semibold text-gray-900 dark:text-gray-200">
+              4. Como você costuma lidar ao receber pedidos de alteração em um Pull Request seu ou ao revisar o código de outro membro? <span class="text-heart-purple">*</span>
+            </label>
+            <span id="collabReviewsCounter" class="text-[11px] font-mono text-gray-400 shrink-0 ml-2">0 caracteres</span>
+          </div>
+          <textarea id="collaborationReviews" name="collaborationReviews" rows="5" required placeholder="Descreva sua postura e comunicação durante a troca de feedbacks técnicos em revisões de código..." class="form-input-focus w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none resize-y"></textarea>
+        </div>
+
+        <!-- Questão 5: Propósito da Comunidade -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="communityPurpose" class="block text-xs font-semibold text-gray-900 dark:text-gray-200">
+              5. O que a cultura de comunidade open-source da He4rt significa para você e por que quer construir junto com a gente? <span class="text-heart-purple">*</span>
+            </label>
+            <span id="purposeCounter" class="text-[11px] font-mono text-gray-400 shrink-0 ml-2">0 caracteres</span>
+          </div>
+          <textarea id="communityPurpose" name="communityPurpose" rows="5" required placeholder="Compartilhe sua motivação pessoal e o que te conecta aos valores da comunidade..." class="form-input-focus w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none resize-y"></textarea>
+        </div>
+
+        <!-- Questão 6: Interesse Real no Crescimento -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="growthExpectations" class="block text-xs font-semibold text-gray-900 dark:text-gray-200">
+              6. Qual é o seu principal objetivo pessoal participando dos Squads nos próximos meses? <span class="text-heart-purple">*</span>
+            </label>
+            <span id="growthCounter" class="text-[11px] font-mono text-gray-400 shrink-0 ml-2">0 caracteres</span>
+          </div>
+          <textarea id="growthExpectations" name="growthExpectations" rows="5" required placeholder="Conte quais são suas metas práticas de evolução técnica e colaborativa durante essa jornada..." class="form-input-focus w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-heart-darkBorder bg-gray-50 dark:bg-heart-darkInput text-gray-900 dark:text-white placeholder-gray-400 focus:bg-white dark:focus:bg-[#16161E] focus:border-heart-purple dark:focus:border-heart-purpleFocus focus:ring-2 focus:ring-heart-purple/30 dark:focus:ring-heart-purpleFocus/40 text-sm outline-none resize-y"></textarea>
+        </div>
+      </div>
+
+      <!-- Action Buttons Footer -->
+      <div class="mt-8 pt-6 border-t border-gray-200 dark:border-heart-darkBorder flex items-center justify-between">
+        <!-- Back Button (tabindex -1 e disabled quando no step 1 para não capturar tab) -->
+        <button type="button" id="prevBtn" onclick="prevStep()" disabled tabindex="-1" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-300 dark:border-heart-darkBorder text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-heart-darkBorder text-sm font-semibold transition-all opacity-0 pointer-events-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-heart-purple/40 dark:focus-visible:ring-heart-purpleFocus/50 focus-visible:border-heart-purple" aria-label="Voltar para a etapa anterior">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          Voltar
+        </button>
+
+        <!-- Step Indicator Summary -->
+        <div class="text-xs text-gray-400 font-mono hidden sm:block">
+          Etapa <span id="currentStepNumber" class="text-heart-purple dark:text-purple-300 font-bold">1</span> de 4
+        </div>
+
+        <!-- Next / Submit Button (com anel de foco bem nítido) -->
+        <button type="button" id="nextBtn" onclick="nextStep()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-heart-purple hover:bg-heart-purpleHover text-white text-sm font-semibold shadow-lg shadow-heart-purple/30 hover:shadow-heart-purple/50 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-heart-purple/50 dark:focus-visible:ring-heart-purpleFocus/60 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-heart-darkCard" aria-label="Avançar para o próximo passo">
+          <span id="nextBtnText">Próximo Passo</span>
+          <svg id="nextBtnIcon" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Micro-interaction / Shortcut hint -->
+    <div class="mt-4 flex items-center justify-between text-xs text-gray-500 dark:text-zinc-300 px-2">
+      <div class="flex items-center gap-2">
+        <span class="px-1.5 py-0.5 rounded border border-gray-300 dark:border-heart-darkBorder font-mono text-[10px] text-gray-600 dark:text-zinc-300">Tab</span>
+        <span>para navegar entre os campos</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-1.5 py-0.5 rounded border border-gray-300 dark:border-heart-darkBorder font-mono text-[10px] text-gray-600 dark:text-zinc-300">Ctrl + Enter</span>
+        <span>para avançar</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Submission Success Modal / Próximo Passo: Desafio no GitHub -->
+  <div id="outputModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white dark:bg-heart-darkCard border border-gray-200 dark:border-heart-darkBorder rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl space-y-6 animate-in fade-in zoom-in-95 duration-200">
+      
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-heart-accentGreen/15 border border-heart-accentGreen/30 text-heart-accentGreen flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-heart-accentGreen">Perfil Registrado</span>
+            <h3 id="modalTitle" class="font-heading font-bold text-xl text-gray-900 dark:text-white">Parabéns, <span id="successNickname" class="text-heart-purple dark:text-purple-400">Dev</span>!</h3>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-white p-1 rounded-lg focus-visible:ring-2 focus-visible:ring-heart-purple" aria-label="Fechar modal de confirmação">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Próximo Passo Card: Desafio no GitHub -->
+      <div class="p-5 rounded-2xl bg-purple-50/80 dark:bg-heart-purple/10 border border-purple-200 dark:border-heart-purple/20 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gray-900 text-white dark:bg-white dark:text-gray-900 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h4 class="font-heading font-bold text-sm text-gray-900 dark:text-white">O próximo passo é um desafio no GitHub!</h4>
+            <p class="text-xs text-gray-600 dark:text-gray-300">Curadoria humana para avaliar sua prática de Git e código.</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+          Nossa curadoria vai avaliar suas respostas e seu perfil <strong id="successGithubUsername" class="text-heart-purple dark:text-purple-300 font-mono">@username</strong>. Em seguida, você receberá a menção e o link da issue para abrir seu Pull Request no repositório do desafio!
+        </p>
+
+        <!-- Pipeline Mini Tracker -->
+        <div class="grid grid-cols-3 gap-2 pt-1 border-t border-purple-200/60 dark:border-heart-purple/20 text-center">
+          <div class="p-2 rounded-xl bg-white/80 dark:bg-heart-darkCard/80 border border-purple-100 dark:border-heart-darkBorder">
+            <span class="block text-[10px] font-mono text-heart-accentGreen font-bold">1. PERFIL</span>
+            <span class="text-[11px] font-medium text-gray-700 dark:text-gray-200">✓ Concluído</span>
+          </div>
+          <div class="p-2 rounded-xl bg-heart-purple text-white shadow-md shadow-heart-purple/20">
+            <span class="block text-[10px] font-mono text-purple-200 font-bold">2. DESAFIO GIT</span>
+            <span class="text-[11px] font-bold">Próxima Etapa ⏳</span>
+          </div>
+          <div class="p-2 rounded-xl bg-white/80 dark:bg-heart-darkCard/80 border border-purple-100 dark:border-heart-darkBorder">
+            <span class="block text-[10px] font-mono text-gray-400 font-bold">3. SQUAD</span>
+            <span class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Apto(a) 🚀</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-gray-300 dark:border-heart-darkBorder text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-heart-darkBorder text-xs font-semibold transition-all">
+          Fechar
+        </button>
+        <a href="https://discord.gg/he4rt" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-heart-purple hover:bg-heart-purpleHover text-white text-xs font-semibold shadow-lg shadow-heart-purple/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-heart-purple">
+          <span>Acompanhar no Discord</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Vanilla JS Interactive Engine with Step-by-Step Validation -->
+  <script>
+    let currentStep = 1;
+    const totalSteps = 4;
+
+    // Theme Management
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    
+    function initTheme() {
+      const savedTheme = localStorage.getItem('he4rt_theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('he4rt_theme', isDark ? 'dark' : 'light');
+    });
+
+    initTheme();
+
+    // ================= VALIDATION HELPERS =================
+    function showFieldError(el, message) {
+      if (!el) return;
+      const isFieldset = el.tagName === 'FIELDSET';
+      const elementId = el.id || el.getAttribute('name') || (isFieldset ? el.getAttribute('aria-label') || 'fieldset' : 'field');
+      
+      el.classList.add(isFieldset ? 'fieldset-error' : 'input-error');
+      el.setAttribute('aria-invalid', 'true');
+
+      // Determine parent container to append message
+      let container = el.parentElement;
+      if (el.parentElement && el.parentElement.classList.contains('relative')) {
+        container = el.parentElement.parentElement;
+      } else if (isFieldset) {
+        container = el;
+      }
+
+      // Remove existing error message if present
+      const existing = container.querySelector(`.form-error-msg[data-error-for="${elementId}"]`);
+      if (existing) existing.remove();
+
+      const msgEl = document.createElement('div');
+      msgEl.className = 'form-error-msg';
+      msgEl.setAttribute('role', 'alert');
+      msgEl.setAttribute('data-error-for', elementId);
+      msgEl.innerHTML = `
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(msgEl);
+    }
+
+    function clearFieldError(el) {
+      if (!el) return;
+      const isFieldset = el.tagName === 'FIELDSET';
+      const elementId = el.id || el.getAttribute('name') || (isFieldset ? el.getAttribute('aria-label') || 'fieldset' : 'field');
+      
+      el.classList.remove('input-error', 'fieldset-error');
+      el.removeAttribute('aria-invalid');
+
+      let container = el.parentElement;
+      if (el.parentElement && el.parentElement.classList.contains('relative')) {
+        container = el.parentElement.parentElement;
+      } else if (isFieldset) {
+        container = el;
+      }
+
+      if (container) {
+        const msg = container.querySelector(`.form-error-msg[data-error-for="${elementId}"]`);
+        if (msg) msg.remove();
+      }
+    }
+
+    function clearErrorsForStep(stepNumber) {
+      const section = document.getElementById(`stepSection${stepNumber}`);
+      if (!section) return;
+      section.querySelectorAll('.input-error, .fieldset-error').forEach(el => {
+        el.classList.remove('input-error', 'fieldset-error');
+        el.removeAttribute('aria-invalid');
+      });
+      section.querySelectorAll('.form-error-msg').forEach(msg => msg.remove());
+    }
+
+    // Step Validator
+    function validateStep(stepNumber) {
+      clearErrorsForStep(stepNumber);
+      const errors = [];
+
+      if (stepNumber === 1) {
+        // Nickname
+        const nickname = document.getElementById('nickname');
+        if (!nickname.value.trim() || nickname.value.trim().length < 2) {
+          showFieldError(nickname, "Por favor, informe seu nickname na comunidade (mín. 2 caracteres).");
+          errors.push(nickname);
+        }
+
+        // Discord Handle
+        const discord = document.getElementById('discordHandle');
+        let discVal = discord.value.trim().replace(/^@+/, '');
+        discord.value = discVal; // sanitize
+        if (!discVal || discVal.length < 2) {
+          showFieldError(discord, "Por favor, informe seu usuário do Discord.");
+          errors.push(discord);
+        }
+
+        // GitHub Username
+        const github = document.getElementById('githubUsername');
+        let ghVal = github.value.trim().replace(/^@+/, '');
+        github.value = ghVal; // sanitize
+        const ghRegex = /^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$/;
+        if (!ghVal || !ghRegex.test(ghVal)) {
+          showFieldError(github, "Informe um username válido do GitHub (apenas letras, números e hífens).");
+          errors.push(github);
+        }
+      }
+
+      else if (stepNumber === 2) {
+        // Roles (at least 1)
+        const checkedRoles = document.querySelectorAll('input[name="roles"]:checked');
+        const rolesFieldset = document.querySelector('#stepSection2 fieldset:first-of-type');
+        if (checkedRoles.length === 0) {
+          showFieldError(rolesFieldset, "Selecione pelo menos uma área de atuação em que deseja contribuir.");
+          errors.push(rolesFieldset);
+        }
+
+        // Seniority (must select 1)
+        const checkedSeniority = document.querySelector('input[name="seniority"]:checked');
+        const seniorityFieldset = document.querySelector('#stepSection2 fieldset:nth-of-type(2)');
+        if (!checkedSeniority) {
+          showFieldError(seniorityFieldset, "Selecione seu nível / momento auto-declarado.");
+          errors.push(seniorityFieldset);
+        }
+
+        // Featured Project (optional, but if present must be URL)
+        const featured = document.getElementById('featuredProject');
+        const featVal = featured.value.trim();
+        if (featVal) {
+          const urlRegex = /^https?:\/\/.+/i;
+          if (!urlRegex.test(featVal)) {
+            showFieldError(featured, "Por favor, informe uma URL válida iniciando com http:// ou https://");
+            errors.push(featured);
+          }
+        }
+      }
+
+      else if (stepNumber === 3) {
+        // Availability Hours (must select 1)
+        const checkedHours = document.querySelector('input[name="availabilityHours"]:checked');
+        const hoursFieldset = document.querySelector('#stepSection3 fieldset:first-of-type');
+        if (!checkedHours) {
+          showFieldError(hoursFieldset, "Selecione sua estimativa de disponibilidade semanal.");
+          errors.push(hoursFieldset);
+        }
+      }
+
+      else if (stepNumber === 4) {
+        const textareas = [
+          { id: 'problemSolving', msg: 'Descreva sua linha de raciocínio para investigar bugs.' },
+          { id: 'handlingDoubts', msg: 'Explique o que você faz para tentar destravar antes e ao pedir ajuda.' },
+          { id: 'proactivityInitiative', msg: 'Conte como você age ao notar oportunidades de melhoria no projeto.' },
+          { id: 'collaborationReviews', msg: 'Descreva sua comunicação e postura ao lidar com revisões de código.' },
+          { id: 'communityPurpose', msg: 'Compartilhe sua motivação pessoal e conexão com a cultura open-source.' },
+          { id: 'growthExpectations', msg: 'Conte quais são seus principais objetivos de crescimento nos Squads.' }
+        ];
+
+        textareas.forEach(item => {
+          const el = document.getElementById(item.id);
+          if (!el.value.trim()) {
+            showFieldError(el, `Campo obrigatório: ${item.msg}`);
+            errors.push(el);
+          }
+        });
+      }
+
+      if (errors.length > 0) {
+        const firstErr = errors[0];
+        if (firstErr) {
+          if (firstErr.tagName === 'FIELDSET') {
+            const firstInput = firstErr.querySelector('input');
+            if (firstInput) firstInput.focus();
+          } else {
+            firstErr.focus();
+          }
+        }
+        return false;
+      }
+
+      return true;
+    }
+
+    // Attach Live Auto-Clearing Listeners on Form Inputs
+    const squadsForm = document.getElementById('squadsForm');
+    squadsForm.addEventListener('input', (e) => {
+      clearFieldError(e.target);
+    });
+    squadsForm.addEventListener('change', (e) => {
+      clearFieldError(e.target);
+      const fieldset = e.target.closest('fieldset');
+      if (fieldset) {
+        clearFieldError(fieldset);
+      }
+    });
+
+    // Step Navigation & UI Update
+    function updateStepUI(shouldAutoFocus = true) {
+      for (let i = 1; i <= totalSteps; i++) {
+        const section = document.getElementById(`stepSection${i}`);
+        const tab = document.getElementById(`stepTab${i}`);
+        const badge = tab.querySelector('.step-badge');
+        const label = tab.querySelector('.step-label');
+        
+        if (i === currentStep) {
+          section.classList.remove('hidden');
+          section.classList.add('step-enter');
+          
+          tab.classList.add('border-heart-purple', 'dark:border-heart-purple', 'bg-purple-50/80', 'dark:bg-heart-purple/15', 'shadow-sm');
+          tab.classList.remove('border-gray-200', 'dark:border-heart-darkBorder', 'text-gray-500', 'dark:text-gray-400');
+          tab.setAttribute('aria-selected', 'true');
+          badge.className = 'step-badge text-[11px] font-mono font-bold uppercase tracking-wider text-heart-purple dark:text-purple-300';
+          label.className = 'step-label text-xs font-medium font-heading truncate w-full text-gray-900 dark:text-white';
+        } else {
+          section.classList.add('hidden');
+          section.classList.remove('step-enter');
+          
+          tab.classList.remove('border-heart-purple', 'dark:border-heart-purple', 'bg-purple-50/80', 'dark:bg-heart-purple/15', 'shadow-sm');
+          tab.classList.add('border-gray-200', 'dark:border-heart-darkBorder');
+          tab.setAttribute('aria-selected', 'false');
+
+          if (i < currentStep) {
+            badge.className = 'step-badge text-[11px] font-mono font-bold uppercase tracking-wider text-heart-accentGreen';
+            label.className = 'step-label text-xs font-medium font-heading truncate w-full text-gray-700 dark:text-gray-200';
+          } else {
+            badge.className = 'step-badge text-[11px] font-mono font-semibold uppercase tracking-wider text-gray-600 dark:text-zinc-400';
+            label.className = 'step-label text-xs font-medium font-heading truncate w-full text-gray-700 dark:text-zinc-300';
+          }
+        }
+      }
+
+      // Update Progress Bar
+      const percent = Math.round((currentStep / totalSteps) * 100);
+      document.getElementById('progressBar').style.width = `${percent}%`;
+      document.getElementById('progressBarContainer').setAttribute('aria-valuenow', percent);
+      document.getElementById('progressPercentageText').textContent = `${percent}%`;
+      document.getElementById('currentStepNumber').textContent = currentStep;
+
+      // Update Prev / Next Buttons
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtnText = document.getElementById('nextBtnText');
+      const nextBtnIcon = document.getElementById('nextBtnIcon');
+
+      if (currentStep === 1) {
+        prevBtn.classList.add('opacity-0', 'pointer-events-none');
+        prevBtn.disabled = true;
+        prevBtn.tabIndex = -1;
+      } else {
+        prevBtn.classList.remove('opacity-0', 'pointer-events-none');
+        prevBtn.disabled = false;
+        prevBtn.tabIndex = 0;
+      }
+
+      if (currentStep === totalSteps) {
+        nextBtnText.textContent = 'Finalizar & Enviar Perfil';
+        nextBtnIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />';
+      } else {
+        nextBtnText.textContent = 'Próximo Passo';
+        nextBtnIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />';
+      }
+
+      // Auto-focus the first element of the newly activated step
+      if (shouldAutoFocus) {
+        const activeSection = document.getElementById(`stepSection${currentStep}`);
+        if (activeSection) {
+          const firstInteractive = activeSection.querySelector('input:not([type="hidden"]), textarea, select, button');
+          if (firstInteractive) {
+            setTimeout(() => {
+              firstInteractive.focus({ preventScroll: true });
+            }, 60);
+          }
+        }
+      }
+    }
+
+    function goToStep(targetStep) {
+      if (targetStep === currentStep || targetStep < 1 || targetStep > totalSteps) return;
+
+      // Se tentar avançar para passos futuros, precisa validar os intermediários
+      if (targetStep > currentStep) {
+        for (let s = currentStep; s < targetStep; s++) {
+          if (!validateStep(s)) {
+            return;
+          }
+        }
+      }
+
+      currentStep = targetStep;
+      updateStepUI(true);
+      window.scrollTo({ top: 120, behavior: 'smooth' });
+    }
+
+    function nextStep() {
+      if (!validateStep(currentStep)) {
+        return;
+      }
+
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStepUI(true);
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+      } else {
+        submitForm();
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepUI(true);
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+      }
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        nextStep();
+      }
+    });
+
+    // Real-time Character Counters
+    function setupCharCounter(inputId, counterId, isLimit = false, max = 160) {
+      const input = document.getElementById(inputId);
+      const counter = document.getElementById(counterId);
+      if (!input || !counter) return;
+
+      input.addEventListener('input', () => {
+        const len = input.value.length;
+        if (isLimit) {
+          counter.textContent = `${len}/${max}`;
+        } else {
+          counter.textContent = `${len} caracteres`;
+        }
+      });
+    }
+
+    setupCharCounter('bio', 'bioCharCount', false);
+    setupCharCounter('problemSolving', 'problemSolvingCounter');
+    setupCharCounter('handlingDoubts', 'doubtsCounter');
+    setupCharCounter('proactivityInitiative', 'initiativeCounter');
+    setupCharCounter('collaborationReviews', 'collabReviewsCounter');
+    setupCharCounter('communityPurpose', 'purposeCounter');
+    setupCharCounter('growthExpectations', 'growthCounter');
+
+    // Form Submission & Payload Generation
+    function getFormDataPayload() {
+      const form = document.getElementById('squadsForm');
+      
+      const roles = Array.from(form.querySelectorAll('input[name="roles"]:checked')).map(cb => cb.value);
+      const timeSlots = Array.from(form.querySelectorAll('input[name="timeSlots"]:checked')).map(cb => cb.value);
+      const advocacy = Array.from(form.querySelectorAll('input[name="communityAdvocacy"]:checked')).map(cb => cb.value);
+      const seniorityEl = form.querySelector('input[name="seniority"]:checked');
+      const availabilityEl = form.querySelector('input[name="availabilityHours"]:checked');
+
+      return {
+        profile: {
+          nickname: document.getElementById('nickname').value.trim() || "Não informado",
+          discord_handle: document.getElementById('discordHandle').value.trim() ? `@${document.getElementById('discordHandle').value.trim()}` : "Não informado",
+          github_username: document.getElementById('githubUsername').value.trim() ? `@${document.getElementById('githubUsername').value.trim()}` : "Não informado",
+          bio: document.getElementById('bio').value.trim() || ""
+        },
+        technical: {
+          roles: roles,
+          seniority_level: seniorityEl ? seniorityEl.value : null,
+          featured_project: document.getElementById('featuredProject').value.trim() || null
+        },
+        availability: {
+          hours_per_week: availabilityEl ? availabilityEl.value : null,
+          preferred_times: timeSlots,
+          advocacy_interests: advocacy
+        },
+        behavioral_context: [
+          {
+            id: "problem_solving",
+            question: "Quando você se depara com um bug ou comportamento inesperado, qual é o seu passo a passo para investigar e encontrar a causa?",
+            answer: document.getElementById('problemSolving').value.trim()
+          },
+          {
+            id: "handling_doubts",
+            question: "Se você travar em um problema ou conceito novo, o que você costuma fazer para tentar destravar antes e na hora de pedir ajuda?",
+            answer: document.getElementById('handlingDoubts').value.trim()
+          },
+          {
+            id: "proactivity_initiative",
+            question: "Se você notar uma oportunidade de melhoria técnica ou algo quebrado no projeto que não foi previsto em nenhuma issue, como você costuma agir?",
+            answer: document.getElementById('proactivityInitiative').value.trim()
+          },
+          {
+            id: "collaboration_reviews",
+            question: "Como você costuma lidar ao receber pedidos de alteração em um Pull Request seu ou ao revisar o código de outro membro?",
+            answer: document.getElementById('collaborationReviews').value.trim()
+          },
+          {
+            id: "community_purpose",
+            question: "O que a cultura de comunidade open-source da He4rt significa para você e por que quer construir junto com a gente?",
+            answer: document.getElementById('communityPurpose').value.trim()
+          },
+          {
+            id: "growth_expectations",
+            question: "Qual é o seu principal objetivo pessoal participando dos Squads nos próximos meses?",
+            answer: document.getElementById('growthExpectations').value.trim()
+          }
+        ],
+        meta: {
+          submitted_at: new Date().toISOString(),
+          design_variant: "multistep",
+          estimated_completion_rate: "100%"
+        }
+      };
+    }
+
+    function submitForm() {
+      // Re-valida todos os passos antes da submissão final
+      for (let s = 1; s <= totalSteps; s++) {
+        if (!validateStep(s)) {
+          currentStep = s;
+          updateStepUI(true);
+          window.scrollTo({ top: 120, behavior: 'smooth' });
+          return;
+        }
+      }
+
+      const payload = getFormDataPayload();
+      console.log("[He4rt Squads] Payload Submetido:", payload);
+
+      // Preenche os dados dinâmicos no modal de confirmação
+      const nick = document.getElementById('nickname').value.trim() || 'Dev';
+      const gh = document.getElementById('githubUsername').value.trim().replace(/^@+/, '') || 'seu-perfil';
+
+      document.getElementById('successNickname').textContent = nick;
+      document.getElementById('successGithubUsername').textContent = `@${gh}`;
+
+      document.getElementById('outputModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('outputModal').classList.add('hidden');
+    }
+
+    // Initialize UI on load
+    updateStepUI(false);
+  </script>
+</body>
+</html>
